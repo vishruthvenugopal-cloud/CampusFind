@@ -11,6 +11,7 @@ public class Item extends CampusProperty implements Claimable {
     private String studentName;
     private String itemType;
     private boolean claimed;
+    private String verificationQuestion = "What is a distinguishing detail of this item?";
     private String verificationAnswer;
     private String tags;
 
@@ -58,6 +59,16 @@ public class Item extends CampusProperty implements Claimable {
 
     public void setClaimed(boolean claimed) {
         this.claimed = claimed;
+    }
+
+    public String getVerificationQuestion() {
+        return verificationQuestion;
+    }
+
+    public void setVerificationQuestion(String verificationQuestion) {
+        if (verificationQuestion != null && !verificationQuestion.isBlank()) {
+            this.verificationQuestion = verificationQuestion.trim();
+        }
     }
 
     public String getVerificationAnswer() {

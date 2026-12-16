@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CampusFind — Campus Lost &amp; Found</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <nav class="navbar">
+      <div class="brand">Campus<span>Find</span></div>
+      <div class="nav-links">
+        <a href="#browse">Browse</a>
+        <a href="#report-lost">Report Lost</a>
+        <a href="#register-found">Register Found</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <h1>Lost Something on Campus?</h1>
+      <p>Report, search, verify, and reclaim campus belongings with real-time tracking.</p>
+      <div class="hero-search">
+        <input id="heroSearchInput" type="text" placeholder="Search items (e.g. Laptop, Wallet, Keys)..." />
+        <button id="heroSearchBtn" type="button">Search</button>
+      </div>
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card"><span id="statTotal">0</span><small>Total Items</small></div>
+        <div class="stat-card"><span id="statLost">0</span><small>Lost</small></div>
+        <div class="stat-card"><span id="statFound">0</span><small>Found</small></div>
+        <div class="stat-card"><span id="statClaimed">0</span><small>Claimed</small></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="toast" class="toast hidden"></div>
+
+    <section id="browse" class="panel">
+      <div class="panel-header">
+        <h2>Browse Lost &amp; Found Items</h2>
+        <div class="filters">
+          <input id="searchInput" type="text" placeholder="Filter by keyword or tag..." />
+          <select id="typeFilter">
+            <option value="ALL">All Types</option>
+            <option value="LOST">Lost</option>
+            <option value="FOUND">Found</option>
+          </select>
+          <select id="zoneFilter">
+            <option value="ALL">All Zones</option>
+            <option value="MAIN_BLOCK">Main Block</option>
+            <option value="CANTEEN">Canteen</option>
+            <option value="LIBRARY">Library</option>
+            <option value="SPORTS">Sports</option>
+            <option value="HOSTEL">Hostel</option>
+          </select>
+          <button id="refreshBtn" class="btn-secondary" type="button">Refresh</button>
+        </div>
+      </div>
+      <div id="itemsGrid" class="items-grid"></div>
+    </section>
+
+    <div class="forms-row">
+      <section id="report-lost" class="panel form-panel">
+        <h2>Report Lost Item</h2>
+        <form id="lostForm">
+          <input name="itemName" type="text" placeholder="Item Name *" required />
+          <textarea name="description" placeholder="Description *" required></textarea>
+          <input name="location" type="text" placeholder="Lost Location *" required />
+          <input name="studentName" type="text" placeholder="Your Name *" required />
+          <select name="zone">
+            <option value="MAIN_BLOCK">Main Academic Block</option>
+            <option value="CANTEEN">Central Canteen</option>
+            <option value="LIBRARY">Central Library</option>
+            <option value="SPORTS">Sports Complex</option>
+            <option value="HOSTEL">Student Hostel</option>
+          </select>
+          <input name="tags" type="text" placeholder="Tags (comma-separated, e.g. black, leather)" />
+          <button type="submit" class="btn-primary">Submit Lost Report</button>
+        </form>
+      </section>
+
+      <section id="register-found" class="panel form-panel">
+        <h2>Register Found Item</h2>
+        <form id="foundForm">
+          <input name="itemName" type="text" placeholder="Item Name *" required />
+          <textarea name="description" placeholder="Description *" required></textarea>
+          <input name="location" type="text" placeholder="Found Location *" required />
+          <input name="studentName" type="text" placeholder="Finder Name *" required />
+          <select name="zone">
+            <option value="MAIN_BLOCK">Main Academic Block</option>
+            <option value="CANTEEN">Central Canteen</option>
+            <option value="LIBRARY">Central Library</option>
+            <option value="SPORTS">Sports Complex</option>
+            <option value="HOSTEL">Student Hostel</option>
+          </select>
+          <input name="verificationQuestion" type="text" placeholder="Verification Question (e.g. What sticker is on it?) *" required />
+          <input name="verificationAnswer" type="text" placeholder="Verification Answer (for claimant) *" required />
+          <input name="tags" type="text" placeholder="Tags (comma-separated)" />
+          <button type="submit" class="btn-teal">Register Found Item</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="claimModal" class="modal hidden">
+    <div class="modal-card">
+      <button id="closeModal" class="close-btn" type="button">&times;</button>
+      <h3>Claim Item: <span id="claimItemTitle"></span></h3>
+      <p id="claimQuestionText" style="margin-top:0.5rem;font-weight:600;color:#312e81;"></p>
+      <form id="claimForm">
+        <input type="hidden" id="claimItemId" name="id" />
+        <input name="claimantName" type="text" placeholder="Your Name *" required />
+        <input name="answer" type="text" placeholder="Verification Answer *" required />
+        <button type="submit" class="btn-primary">Verify &amp; Claim</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
