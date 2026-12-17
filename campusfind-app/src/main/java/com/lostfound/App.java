@@ -86,12 +86,15 @@ public class App {
                     System.out.print("Enter your name: ");
                     String student = sc.nextLine();
                     CampusZone zone = promptZone(sc);
+                    System.out.print("Enter verification question for claimant: ");
+                    String question = sc.nextLine();
                     System.out.print("Enter verification answer for claimant: ");
                     String answer = sc.nextLine();
                     System.out.print("Enter tags (comma-separated): ");
                     String tags = sc.nextLine();
 
                     Item foundItem = new Item(name, description, location, student, "FOUND", zone, answer, tags);
+                    foundItem.setVerificationQuestion(question);
                     items[totalCount++] = foundItem;
                     assignToLocker(lockers, foundItem.getItemName());
                     System.out.println("Found item registered successfully!");
@@ -125,11 +128,9 @@ public class App {
                     String claimName = sc.nextLine();
                     System.out.print("Enter your name: ");
                     String claimant = sc.nextLine();
-                    System.out.print("Enter verification answer: ");
-                    String answer = sc.nextLine();
 
                     try {
-                        processClaim(items, totalCount, claimName, claimant, answer);
+                        processClaim(sc, items, totalCount, claimName, claimant);
                     } catch (InvalidClaimAnswerException | ItemAlreadyClaimedException e) {
                         System.out.println("Claim failed: " + e.getMessage());
                     } finally {
@@ -154,7 +155,7 @@ public class App {
                         new SmartDevice("iPad Air", CampusZone.MAIN_BLOCK, "Apple", "SN-99421")
                     };
                     for (CampusProperty device : devices) {
-                        System.out.println(device.getSummary());
+                        System.out.println(device.getSummary() + " | Verification Level: " + device.getVerificationLevel());
                     }
                     System.out.println("Total CampusProperties created: " + CampusProperty.getTotalPropertiesCreated());
                     break;
@@ -217,11 +218,14 @@ public class App {
         System.out.println("All lockers are currently full.");
     }
 
-    private static void processClaim(Item[] items, int totalCount, String claimName, String claimant, String answer)
+    private static void processClaim(Scanner sc, Item[] items, int totalCount, String claimName, String claimant)
             throws InvalidClaimAnswerException, ItemAlreadyClaimedException {
         for (int i = 0; i < totalCount; i++) {
             if (items[i].getItemName().equalsIgnoreCase(claimName)
                     && items[i].getItemType().equals("FOUND")) {
+                System.out.println("Verification Question: " + items[i].getVerificationQuestion());
+                System.out.print("Enter your answer: ");
+                String answer = sc.nextLine();
                 Claimable claimable = items[i];
                 claimable.claimItem(claimant, answer);
                 Claim claim = new Claim(claimant, claimName, answer);

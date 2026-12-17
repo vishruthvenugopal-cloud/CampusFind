@@ -58,19 +58,32 @@ campusfind-app/
 - **Java Development Kit (JDK) 17**
 - **Apache Maven 3.8+** (optional, if running via `mvn`)
 
+## Claim Verification Workflow
+1. When registering a **Found Item** (via the console or website), the finder provides both a **Verification Question** and a **Verification Answer**.
+2. Both are stored with the item (and persisted locally in `campusfind-data.txt` for the website).
+3. When a claimant clicks **Claim Item** (or selects Claim in the console), the saved **Verification Question** is displayed automatically.
+4. The claimant enters **only the answer**, which is validated on the Java backend (`Item.claimItem`).
+5. A matching answer marks the item as claimed; an incorrect answer throws `InvalidClaimAnswerException`, and a repeat claim throws `ItemAlreadyClaimedException`.
+
 ## Setup, Run & Test Commands
 
-### Using Maven
+### Website Mode (JDK 17, no Maven required)
+Double-click `campusfind-app/run-website.bat` or run:
 ```powershell
 cd campusfind-app
-mvn test
-mvn compile
-java -cp target/classes com.lostfound.App
+.\run-website.bat
 ```
+Then open `http://localhost:8080` in your browser.
 
-### Using `javac` / `java` Directly (JDK 17)
+### Console Mode (JDK 17)
 ```powershell
 cd campusfind-app
 javac --release 17 -d target/classes (Get-ChildItem -Path src/main/java -Recurse -Filter "*.java").FullName
 java -cp target/classes com.lostfound.App
+```
+
+### Testing (JUnit 5)
+```powershell
+cd campusfind-app
+mvn test
 ```

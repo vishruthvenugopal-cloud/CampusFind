@@ -55,6 +55,8 @@ public class AppTest {
 
         assertTrue(gadget.getCategoryDetails().contains("Electronic Gadget"));
         assertTrue(smart.getCategoryDetails().contains("Smart Device"));
+        assertEquals("MODERATE", gadget.getVerificationLevel());
+        assertEquals("HIGH", smart.getVerificationLevel());
         assertEquals(before + 2, CampusProperty.getTotalPropertiesCreated());
     }
 

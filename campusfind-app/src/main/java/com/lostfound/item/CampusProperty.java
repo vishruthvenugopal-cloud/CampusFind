@@ -38,6 +38,10 @@ public abstract class CampusProperty {
 
     public abstract String getCategoryDetails();
 
+    public String getVerificationLevel() {
+        return "STANDARD";
+    }
+
     public String getSummary() {
         return String.format("[%s] %s (Zone: %s)", propertyId, itemName, zone.name());
     }

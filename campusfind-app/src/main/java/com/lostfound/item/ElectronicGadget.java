@@ -23,6 +23,11 @@ public class ElectronicGadget extends CampusProperty {
     }
 
     @Override
+    public String getVerificationLevel() {
+        return "MODERATE";
+    }
+
+    @Override
     public String getSummary() {
         return super.getSummary() + " | " + getCategoryDetails();
     }

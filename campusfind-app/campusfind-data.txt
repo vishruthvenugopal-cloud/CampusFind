@@ -1,2 +1,0 @@
-Laptop|White, and costly|Playground|Vishruth Venugopal|FOUND|MAIN_BLOCK|Lenovo|laptop, white|true|Which brand is it?
-Laptop|White|Playground|Shamanth|LOST|MAIN_BLOCK|default|laptop, white|false|What is a distinguishing detail of this item?

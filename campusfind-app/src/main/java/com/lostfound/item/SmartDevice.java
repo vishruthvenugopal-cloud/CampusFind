@@ -23,6 +23,11 @@ public class SmartDevice extends ElectronicGadget {
     }
 
     @Override
+    public String getVerificationLevel() {
+        return "HIGH";
+    }
+
+    @Override
     public String getSummary() {
         return super.getSummary() + " | Serial: " + serialNumber;
     }
